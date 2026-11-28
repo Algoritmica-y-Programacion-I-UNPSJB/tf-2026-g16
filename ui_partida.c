@@ -63,7 +63,7 @@ void mostrarMuneco(int errores)
 /* Muestra las letras encontradas y oculta las que faltan adivinar. */
 void mostrarEstado(const char palabra[], const int descubierta[])
 {
-    printf("\nPalabra: ");
+    printf("\n Palabra: ");
 
     for (int i = 0; palabra[i] != '\0'; i++)
     {

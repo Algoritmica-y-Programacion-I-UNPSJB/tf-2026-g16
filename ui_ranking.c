@@ -81,8 +81,9 @@ int agregar_nuevo_puntaje(Ranking *nuevo_registro)
      int ultimo_indice = leidos < TOTAL_RANKING ? leidos : TOTAL_RANKING - 1;
 
     /**
-     * Función que inserta un nuevo jugador y desplaza el menor puntaje que tiene.
-     */
+    * Bucle que inserta un nuevo jugador y desplaza el menor puntaje que tiene.
+    * Insersion sort es el ordenamiento usado en este bucle
+    */
     for (int i = 0; i < leidos; i++)
     {
         if (nuevo_registro->puntaje_jugador > rank[i].puntaje_jugador)
@@ -101,7 +102,7 @@ int agregar_nuevo_puntaje(Ranking *nuevo_registro)
     if(!agregado && leidos < TOTAL_RANKING)
     {
         rank[leidos] = *nuevo_registro;
-        leidos++;
+        if(leidos < TOTAL_RANKING) leidos++;
         agregado = true;
     }
 
