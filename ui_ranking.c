@@ -32,7 +32,7 @@ int leer_ranking(Ranking *rank, const char *filename)
 }
 
 /**
-* @brief la función guardará el registro luego de ser comparado por otr afunción en el archivo ranking.dat
+* @brief la función guardará el registro luego de ser comparado por otra función en el archivo ranking.dat
 * @param rank Arreglo evaluado, comparado y ordenado.
 * @param filename Documento donde se guardará
 * @return En este caso devolveré la cantidad de escritos y leidos del archivo:
@@ -62,50 +62,53 @@ int guardar_ranking(Ranking *rank, int leidos, const char *filename)
  * @return El espacio nuevo que se regitró si estaba vacío, si no retorna la cantidad que ya estaba
  */
 
-int agregar_nuevo_puntaje(Ranking *rank, Ranking *nuevo_registro)
+int agregar_nuevo_puntaje(Ranking *nuevo_registro)
 {
-    int leidos = leer_ranking(rank, "ranking.dat");
+    Ranking rank[TOTAL_RANKING]; 
     bool agregado = false;
-    int ultimo_indice;
 
-    /**
-     * @param ultimo_indice recibe el valor de la cantidad de leídos.
-     */
+    int leidos = leer_ranking(rank, "ranking.dat");
 
-    if(leidos == 0)
+    if (leidos == -1)
     {
-        ultimo_indice = leidos;
-    }
-    else if(leidos < TOTAL_RANKING)
-    {
-        ultimo_indice = TOTAL_RANKING - 1;
+        leidos = 0;
     }
 
     /**
-     * Función que inserta un nuevo jugador y desplaza el menor puntaje que tiene.
+     * @param ultimo_indice recibe el valor de la última posición ocupada. 
+     * Si la cantidad fue ocupada por completo, último índice evaluará la última posición
      */
-    for(int i = 0; i < leidos; i++)
+     int ultimo_indice = leidos < TOTAL_RANKING ? leidos : TOTAL_RANKING - 1;
+
+    /**
+    * Bucle que inserta un nuevo jugador y desplaza el menor puntaje que tiene.
+    * Insersion sort es el ordenamiento usado en este bucle
+    */
+    for (int i = 0; i < leidos; i++)
     {
-        if (nuevo_registro->puntaje_jugador > (rank + i)->puntaje_jugador && agregado == false)
+        if (nuevo_registro->puntaje_jugador > rank[i].puntaje_jugador)
         {
-            /** 
-             * Crea una nueva estructura temporal que recibe el valor de
-            */
-            for(Ranking *registro = rank + ultimo_indice; registro > rank + i; registro--)
+            for (int j = ultimo_indice; j > i; j--)
             {
-                *registro = *(registro - 1);
+                rank[j] = rank[j - 1];
             }
 
-            if(agregado == false && leidos < TOTAL_RANKING)
-            {
-                *(rank + leidos) = *nuevo_registro;
-                agregado = true;
-            }
+            rank[i] = *nuevo_registro;
+            agregado = true;
+            break;
         }
     }
+
+    if(!agregado && leidos < TOTAL_RANKING)
+    {
+        rank[leidos] = *nuevo_registro;
+        if(leidos < TOTAL_RANKING) leidos++;
+        agregado = true;
+    }
+
     if (agregado == true)
     {
-        return guardar_ranking(rank, leidos < TOTAL_RANKING ? leidos + 1 : leidos, "ranking.dat");
+        return guardar_ranking(rank, leidos, "ranking.dat");
     }
 
     return 0;
