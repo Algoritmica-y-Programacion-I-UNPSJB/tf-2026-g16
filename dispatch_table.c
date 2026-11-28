@@ -67,7 +67,6 @@ void ver_puntaje(Ranking *jugador)
     esperar_enter();
 }
 
-
 void reglas(Ranking *jugador)
 {
     /**Esto es para mantener la compatibilidad con el puntero a función */

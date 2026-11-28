@@ -65,8 +65,14 @@ int guardar_ranking(Ranking *rank, int leidos, const char *filename)
 int agregar_nuevo_puntaje(Ranking *nuevo_registro)
 {
     Ranking rank[TOTAL_RANKING]; 
-    int leidos = leer_ranking(rank, "ranking.dat");
     bool agregado = false;
+
+    int leidos = leer_ranking(rank, "ranking.dat");
+
+    if (leidos == -1)
+    {
+        leidos = 0;
+    }
 
     /**
      * @param ultimo_indice recibe el valor de la última posición ocupada. 
@@ -77,24 +83,18 @@ int agregar_nuevo_puntaje(Ranking *nuevo_registro)
     /**
      * Función que inserta un nuevo jugador y desplaza el menor puntaje que tiene.
      */
-    for(int i = 0; i < leidos; i++)
+    for (int i = 0; i < leidos; i++)
     {
-        if (nuevo_registro->puntaje_jugador > (rank + i)->puntaje_jugador && agregado == false)
+        if (nuevo_registro->puntaje_jugador > rank[i].puntaje_jugador)
         {
-            /** 
-            * Crea una nueva estructura temporal, donde analiza el archivo y de forma
-                decreciente, analiza puntaje por puntaje, desde el último puntaje de la lista
-            */
-            for(Ranking *registro = rank + ultimo_indice; registro > rank + i; registro--)
+            for (int j = ultimo_indice; j > i; j--)
             {
-                *registro = *(registro - 1);
+                rank[j] = rank[j - 1];
             }
 
-            if(agregado == false && leidos < TOTAL_RANKING)
-            {
-                *(rank + leidos) = *nuevo_registro;
-                agregado = true;
-            }
+            rank[i] = *nuevo_registro;
+            agregado = true;
+            break;
         }
     }
 
@@ -107,7 +107,7 @@ int agregar_nuevo_puntaje(Ranking *nuevo_registro)
 
     if (agregado == true)
     {
-        return guardar_ranking(rank, leidos < TOTAL_RANKING ? leidos + 1 : leidos, "ranking.dat");
+        return guardar_ranking(rank, leidos, "ranking.dat");
     }
 
     return 0;
