@@ -4,8 +4,6 @@
 #include "ui_inicio.h"
 #include "palabras.h" 
 
-
-
 void mostrar_reglas(){
     printf("\n¡Hola! Reglas basicas del juego son:\n");
     printf("- Tenes 6 errores permitidos como maximo.\n");
@@ -18,5 +16,3 @@ void pedir_nombre_jugador(Ranking *jugador) {
     getchar();
     jugador->puntaje_jugador = 0;
 }
-
-

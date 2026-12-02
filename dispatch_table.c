@@ -9,7 +9,6 @@
 #include "puntaje.h"
 #include "dispatch_table.h"
 
-
 /**
 * @brief limpia los saltos delíneas 
         espera el enter para avanzar en el programa
@@ -34,6 +33,7 @@ void jugar(Ranking *jugador)
 {
     int jugar;
     char palabra[MAX_LONGITUD];
+    system("clear");
     printf("Seleccione la opción que desea: \n");
     printf("\n1. Elegir categoría.\n");
     printf("2. Categoría al azar.\n");

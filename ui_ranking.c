@@ -25,11 +25,11 @@ int leer_ranking(Ranking *rank, const char *filename)
 }
 
 /**
-* @brief la función guardará el registro luego de ser comparado por otra función en el archivo ranking.dat
-* @param rank Arreglo evaluado, comparado y ordenado.
-* @param filename Documento donde se guardará
-* @return En este caso devolveré la cantidad de escritos y leidos del archivo:
-     si lee 0, escribe 0, si lee 1, escribe 1,etc.
+* @brief Guarda los archivos del ranking en un archivo binario
+* @param rank Arreglo con los registros del ranking
+* @param filename Nombre del archivo donde se almacena el ranking
+* @return 1 si todos los registros se escribieron correctamente
+            0 si ocurrió un error.
 */
 int guardar_ranking(Ranking *rank, int leidos, const char *filename)
 {
