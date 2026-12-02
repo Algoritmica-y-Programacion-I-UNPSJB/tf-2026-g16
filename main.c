@@ -15,7 +15,7 @@ void menu(Ranking *jugador);
 int main(void)
 {
     Ranking jugador = {0};
-    int decision_jugador;
+    int decision_jugador = 0;
 
     pedir_nombre_jugador(&jugador);
     printf("========================================\n");
@@ -25,8 +25,18 @@ int main(void)
     {
         
         menu(&jugador);
+        
+        if (scanf("%d", &decision_jugador) != 1)
+        {
+            printf("Entrada inválida. Ingrese un número.\n");
 
-        scanf("%d", &decision_jugador);
+            int caracter;
+            while ((caracter = getchar()) != '\n' && caracter != EOF);
+
+            esperar_enter();
+            continue;
+        }
+
         getchar();
 
         if(decision_jugador >= JUGAR && decision_jugador <= SALIR)
