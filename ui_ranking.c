@@ -85,6 +85,7 @@ int agregar_nuevo_puntaje(Ranking *nuevo_registro)
      * para conservar el orden de mayor a menor puntaje.
      */
     for (int i = 0; i < leidos && !agregado; i++)
+
     {
         if (nuevo_registro->puntaje_jugador > rank[i].puntaje_jugador)
         {
