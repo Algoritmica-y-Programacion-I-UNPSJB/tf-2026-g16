@@ -78,7 +78,10 @@ void reglas(Ranking *jugador)
 
 void salir(Ranking *jugador)
 {
-    agregar_nuevo_puntaje(jugador);
+    if(jugador->puntaje_jugador > 0)
+    {
+        agregar_nuevo_puntaje(jugador);
+    }
     printf("Fin del programa...\n");
 }
 

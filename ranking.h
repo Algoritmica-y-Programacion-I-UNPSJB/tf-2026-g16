@@ -1,6 +1,11 @@
 #ifndef RANKING_H
 #define RANKING_H
 
+/*
+* Estás constantes definen el tamaño
+* nombre del jugador
+* y el ranking que tiene
+*/
 #define NOMBRE_JUGADOR 30
 #define TOTAL_RANKING 5
 

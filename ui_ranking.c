@@ -2,13 +2,6 @@
 #include <stdbool.h>
 #include <unistd.h>
 #include "ranking.h"
-/*
-* Estás constantes definen el tamaño
-* nombre del jugador
-* y el ranking que tiene
-*/
-#define NOMBRE_JUGADOR 30
-#define TOTAL_RANKING 5
 
 /**
  * @brief la función leerá el archivo del ranking, y devolverá el total de las personas dentro del ranking.
