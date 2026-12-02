@@ -4,6 +4,10 @@
 #include <time.h>
 #include "palabras.h"
 
+
+/**
+* @brief está sesión de funciones, son las utilizadas en la selección de categoría.
+*/
 static char banco_palabras[MAX_PALABRAS][MAX_LONGITUD];
 static int total_palabras = 0;
 
@@ -37,6 +41,32 @@ int cargar_categoria(const char *nombre_archivo) {
     fclose(archivo);
     return 1;
 }
+
+int elegir_categoria(char *palabra) {
+    struct Categoria categorias[MAX_CATEGORIAS];
+    int cant_cats = listar_categorias(categorias, MAX_CATEGORIAS);
+    int opcion = 0;
+
+    for (int i = 0; i < cant_cats; i++) {
+        printf("%d. %s\n", i + 1, categorias[i].nombre_mostrar);
+    }
+
+    do {
+        printf("Elegi una categoria (1-%d): ", cant_cats);
+        scanf("%d", &opcion);
+        getchar();
+    } while (opcion < 1 || opcion > cant_cats);
+
+    if (cargar_categoria(categorias[opcion - 1].nombre_archivo) == 1) {
+        return elegir_palabra(palabra);
+    }
+
+    return 0;
+}
+
+/**
+* @brief A partir de acá trabajan las funciones que eligen una categoría al azar
+*/
 
 int cantidad_palabras() {
     return total_palabras;
