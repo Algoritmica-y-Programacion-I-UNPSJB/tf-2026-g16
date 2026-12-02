@@ -4,15 +4,6 @@
 #define NOMBRE_JUGADOR 30
 #define TOTAL_RANKING 5
 
-//menu para las opciones del menú
-typedef enum
-{
-    JUGAR = 1,
-    VER_PUNTAJE,
-    REGLAS,
-    SALIR
-} Decision_menu;
-
 typedef struct 
 {
     char nombre_jugador[NOMBRE_JUGADOR];

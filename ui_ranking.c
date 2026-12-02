@@ -55,16 +55,19 @@ int guardar_ranking(Ranking *rank, int leidos, const char *filename)
 }
 
 /**
- * @brief Compara el puntaje de un nuevo jugador con los registros del ranking
- *        y lo incorpora si corresponde.
- * @param rank Arreglo que contiene los registros del ranking actual.
- * @param nuevo_registro Estructura que contiene el nombre y el puntaje del nuevo jugador.
- * @return El espacio nuevo que se regitró si estaba vacío, si no retorna la cantidad que ya estaba
+ * @brief Compara el puntaje de un nuevo jugador con los registros
+ *        existentes y lo incorpora al ranking si corresponde.
+ *
+ * El ranking se mantiene ordenado de mayor a menor puntaje.
+ * Si hay espacio disponible, se incrementa la cantidad de registros.
+ * Si está lleno, se descarta el último jugador al insertar uno nuevo.
+ *
+ * @param nuevo_registro Estructura con el nombre y puntaje del jugador.
+ * @return 1 si el registro se guardó correctamente, 0 en caso contrario.
  */
-
 int agregar_nuevo_puntaje(Ranking *nuevo_registro)
 {
-    Ranking rank[TOTAL_RANKING]; 
+    Ranking rank[TOTAL_RANKING];
     bool agregado = false;
 
     int leidos = leer_ranking(rank, "ranking.dat");
@@ -74,17 +77,21 @@ int agregar_nuevo_puntaje(Ranking *nuevo_registro)
         leidos = 0;
     }
 
-    /**
-     * @param ultimo_indice recibe el valor de la última posición ocupada. 
-     * Si la cantidad fue ocupada por completo, último índice evaluará la última posición
+    /*
+     * Determina la última posición que puede ocuparse.
+     * Si el ranking tiene espacio, utiliza la siguiente posición libre.
+     * Si está lleno, utiliza la última posición del arreglo.
      */
-     int ultimo_indice = leidos < TOTAL_RANKING ? leidos : TOTAL_RANKING - 1;
+    int ultimo_indice = leidos < TOTAL_RANKING
+                        ? leidos
+                        : TOTAL_RANKING - 1;
 
-    /**
-    * Bucle que inserta un nuevo jugador y desplaza el menor puntaje que tiene.
-    * Insersion sort es el ordenamiento usado en este bucle
-    */
-    for (int i = 0; i < leidos; i++)
+    /*
+     * Busca la posición correspondiente al nuevo puntaje.
+     * Al encontrarla, desplaza los registros hacia la derecha
+     * para conservar el orden de mayor a menor puntaje.
+     */
+    for (int i = 0; i < leidos && !agregado; i++)
     {
         if (nuevo_registro->puntaje_jugador > rank[i].puntaje_jugador)
         {
@@ -94,19 +101,36 @@ int agregar_nuevo_puntaje(Ranking *nuevo_registro)
             }
 
             rank[i] = *nuevo_registro;
+
+            /*
+             * Si todavía hay espacio, se actualiza la cantidad
+             * de registros válidos del ranking.
+             */
+            if (leidos < TOTAL_RANKING)
+            {
+                leidos++;
+            }
+
             agregado = true;
-            break;
         }
     }
 
-    if(!agregado && leidos < TOTAL_RANKING)
+    /*
+     * Si no superó ningún puntaje existente y hay espacio disponible,
+     * agrega el nuevo jugador al final del ranking.
+     */
+    if (!agregado && leidos < TOTAL_RANKING)
     {
         rank[leidos] = *nuevo_registro;
-        if(leidos < TOTAL_RANKING) leidos++;
+        leidos++;
         agregado = true;
     }
 
-    if (agregado == true)
+    /*
+     * Guarda el ranking actualizado únicamente si se incorporó
+     * el nuevo registro.
+     */
+    if (agregado)
     {
         return guardar_ranking(rank, leidos, "ranking.dat");
     }
