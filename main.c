@@ -30,9 +30,6 @@ int main(void)
         {
             printf("Entrada inválida. Ingrese un número.\n");
 
-            int caracter;
-            while ((caracter = getchar()) != '\n' && caracter != EOF);
-
             esperar_enter();
             continue;
         }

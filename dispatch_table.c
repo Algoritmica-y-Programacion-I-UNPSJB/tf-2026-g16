@@ -10,7 +10,10 @@
 #include "dispatch_table.h"
 
 
-/*limpia los salto de línea*/
+/**
+* @brief limpia los saltos delíneas 
+        espera el enter para avanzar en el programa
+*/
 void esperar_enter(void)
 {
     int tecla;
@@ -24,7 +27,8 @@ void esperar_enter(void)
 }
 
 /**
-* @brief Une toda la funcionalidad del juego.
+* @brief Une las funciones que se usan al comenzar el juego
+        
 */
 void jugar(Ranking *jugador)
 {
